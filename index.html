@@ -210,7 +210,7 @@ footer a{color:var(--blue)}
         <li>O gargalo pode ter outra causa. Carros parados na faixa esperando para virar à esquerda para a Padre Miguel (8% dos carros, com 1.100 veículos/h) também reproduzem as duas medições na grade de calibração, mas, repetidos com 30 execuções, ficam no limite do vermelho (58% da velocidade livre, contra 50%). Nesse caso, a solução seria uma faixa de espera para a conversão, e tudo junto reduziria o tempo total em cerca de 20%. Nenhuma das duas causas foi observada em campo.</li>
         <li>São hipóteses: os limites de velocidade das cores do Google, os tempos atuais do semáforo, a impaciência na Padre Miguel, a transversal (250 veículos/h) e a volta (70% do fluxo da ida).</li>
         <li>Os tempos absolutos são saída do modelo, não previsão validada. O resultado principal é a diferença entre cenários; perto da capacidade (com 10% mais carros) ela fica instável, e vale o sinal, não o valor.</li>
-        <li>Os intervalos de confiança medem só a variação entre execuções. A incerteza da calibração aparece na diferença entre as quatro combinações aceitas, que muda o tamanho dos ganhos até 1,8 vez, mas não a ordem das medidas.</li>
+        <li>Os intervalos de confiança medem só a variação entre execuções. A incerteza da calibração aparece na diferença entre as quatro combinações aceitas, que muda o tamanho dos ganhos até 2,4 vezes no recuo e 1,8 vez na área de embarque, mas não a ordem das medidas.</li>
       </ul>
     </div>
   </div>
@@ -1132,7 +1132,7 @@ function montaResultados() {
     (fora.length ? ` Com ${S.nRep} execuções, ${fora.map((p) => `a combinação de ${num(p.qIda)} veículos/h e ${pcx(p.pEscola)} fica a ${pc(fx(p, 1).antesS)} da velocidade livre antes da curva, acima do limite do vermelho (${pc(cores.vermelho)})`).join('; ')}, e ${fora.length > 1 ? 'deixam' : 'deixa'} de reproduzir a fila do Google.` : '');
   const quantos = (r) => r.claros === r.n ? 'claro em todas' : `claro em ${r.claros} das ${r.n} combinações`;
   const s1 = faixa('C1', 1), s1b = faixa('C1', 1.1), s2 = faixa('C2', 1), s2b = faixa('C2', 1.1), s4 = faixa('C4', 1), s4b = faixa('C4', 1.1);
-  const sobe = pts.map((p) => fx(p, 1.1).c0 / fx(p, 1).c0 - 1), paradas = pts.map((p) => p.qIda * p.pEscola);
+  const sobe = pts.map((p) => fx(p, 1.1).c0 / fx(p, 1).c0 - 1), entraIda = Modelo.PADRAO.qCruz * Modelo.PADRAO.pCruzEsq, paradas = pts.map((p) => (p.qIda + entraIda) * p.pEscola); // param os carros da ida vindos da BR e os que entram pela transversal
   $('#concl').innerHTML = [
     '<b>A causa da fila não foi confirmada.</b> A demanda sozinha não reproduz, ao mesmo tempo, a fila do Google e a espera na Padre Miguel. As duas hipóteses que chegam perto têm em comum carros parados na faixa única depois da curva em S: paradas em frente ao CEI ou espera para virar à esquerda na Padre Miguel. A diferença entre elas é pequena, e nenhuma foi observada em campo.',
     `<b>Se a causa for o CEI, a área de embarque é a medida de maior efeito</b> em todas as combinações: reduz o tempo total de ${red(s4)} na demanda atual e de ${red(s4b)} com 10% mais carros. Se ninguém parar ali no pico, ela não muda nada.`,
